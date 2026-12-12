@@ -1,0 +1,20 @@
+# Secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+
+# Python virtual environments and generated files
+.venv/
+venv/
+**/.venv/
+**/venv/
+backend/christ/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Node dependencies and build output
+node_modules/
+**/node_modules/
+dist/
+build/
