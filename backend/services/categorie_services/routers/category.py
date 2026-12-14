@@ -3,6 +3,7 @@ from typing import List, Optional
 from fastapi import APIRouter, HTTPException, Depends, status, File, UploadFile, Form
 import shutil
 import os
+from pathlib import Path
 
 from app.schemas import CategoryOut, UserOut, CategoryBase
 from services.categorie_services.crud_category import get_categories, create_category, update_category, delete_category, get_category_by_name
@@ -15,10 +16,8 @@ router = APIRouter()
 
 
 
-# 📁 Répertoire de stockage des images
-UPLOAD_DIRECTORY = "./static/images/menus"
-# Assurez-vous que le répertoire existe
-os.makedirs(UPLOAD_DIRECTORY, exist_ok=True)
+UPLOAD_DIRECTORY = Path(__file__).resolve().parents[3] / "static" / "images" / "menus"
+UPLOAD_DIRECTORY.mkdir(parents=True, exist_ok=True)
 
 # === Catégories ===
 @router.get("/count", response_model=int)

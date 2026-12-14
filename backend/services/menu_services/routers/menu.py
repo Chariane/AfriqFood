@@ -5,6 +5,7 @@ from typing import List, Optional
 from fastapi import APIRouter, HTTPException, Depends, status, File, UploadFile, Form
 import shutil
 import os
+from pathlib import Path
 from app.schemas import MenuOut, CategoryOut, UserOut, MenuBase, CategoryBase
 from services.menu_services.crud_menu import get_menu, create_menu, update_menu_fields, delete_menu, toggle_favorite_menu
 from services.categorie_services.crud_category import get_categories
@@ -14,14 +15,10 @@ from app.models import Menu, Category
 
 router = APIRouter()
 
-# 📁 Répertoire de stockage des images
-# Le chemin absolu est plus sûr pour les chemins de système de fichiers
-# Assurez-vous que C:\Users\hp\nado\backend\static\images\menus existe
-UPLOAD_DIRECTORY = r"C:\Users\hp\nado\backend\static\images\menus"
+UPLOAD_DIRECTORY = Path(__file__).resolve().parents[3] / "static" / "images" / "menus"
 
 # Assurez-vous que le répertoire existe
-os.makedirs(UPLOAD_DIRECTORY, exist_ok=True)
-print(f"DEBUG: UPLOAD_DIRECTORY est défini sur : {UPLOAD_DIRECTORY}")
+UPLOAD_DIRECTORY.mkdir(parents=True, exist_ok=True)
 
 # === Catégories ===
 

@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from services.menu_services.routers.menu import router as menu_router
 from fastapi.staticfiles import StaticFiles # Assurez-vous que c'est importé
 
-import os # Ajout pour les chemins absolus
+from pathlib import Path
 
 app = FastAPI(
     title="API Menu",
@@ -32,14 +32,8 @@ app.add_middleware(
 )
 # --- Fin de la configuration CORS ---
 
-# --- Montage des fichiers statiques ---
-# Le 'directory' DOIT être le chemin absolu vers le dossier 'static' que vous voulez servir.
-# Dans ce cas, nous voulons servir C:\Users\hp\nado\backend\static
-STATIC_FILES_MOUNT_DIRECTORY = r"C:\Users\hp\nado\backend\static" # MODIFIÉ ICI
-
-# Assurez-vous que le répertoire existe (si non, le mount échouera)
-os.makedirs(STATIC_FILES_MOUNT_DIRECTORY, exist_ok=True)
-print(f"DEBUG: Le répertoire monté pour /static est : {STATIC_FILES_MOUNT_DIRECTORY}")
+STATIC_FILES_MOUNT_DIRECTORY = Path(__file__).resolve().parents[2] / "static"
+STATIC_FILES_MOUNT_DIRECTORY.mkdir(parents=True, exist_ok=True)
 
 app.mount("/static", StaticFiles(directory=STATIC_FILES_MOUNT_DIRECTORY), name="static")
 

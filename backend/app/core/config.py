@@ -1,7 +1,7 @@
 # C:\Users\hp\Documents\AfriqFood\backend\app\core\config.py
 import os
 from dotenv import load_dotenv
-from pydantic import EmailStr, Field, ValidationError
+from pydantic import EmailStr, ValidationError, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from passlib.context import CryptContext
 import sys
@@ -19,16 +19,17 @@ class Settings(BaseSettings):
     # --- Paramètres JWT pour l'authentification ---
     # Pydantic lira ces variables directement du .env grâce à BaseSettings
     SECRET_KEY: str
-    ALGORITHM: str
-    ACCESS_TOKEN_EXPIRE_MINUTES: int
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
     # --- Configuration de la base de données PostgreSQL ---
     # Pydantic lira ces variables directement du .env
-    DATABASE_HOST: str
-    DATABASE_PORT: int
-    DATABASE_NAME: str
-    DATABASE_USER: str
-    DATABASE_PASSWORD: str
+    DATABASE_URL: str | None = None
+    DATABASE_HOST: str | None = None
+    DATABASE_PORT: int | None = None
+    DATABASE_NAME: str | None = None
+    DATABASE_USER: str | None = None
+    DATABASE_PASSWORD: str | None = None
 
     # --- Informations pour l'envoi d'e-mails ---
     EMAIL_HOST: str
@@ -41,17 +42,31 @@ class Settings(BaseSettings):
     FEDAPAY_SECRET_KEY: str
     FEDAPAY_API_BASE_URL: str
 
-    @property
-    def DATABASE_URL(self) -> str:
+    @model_validator(mode="after")
+    def build_database_url(self):
         """
-        Construit l'URL complète de la base de données à partir des variables individuelles.
-        Utilise 'postgresql+psycopg2' pour le driver recommandé avec SQLAlchemy.
+        Accept a hosted PostgreSQL URL, or build one from the legacy local settings.
         """
-        return (
-            f"postgresql+psycopg2://{self.DATABASE_USER}:"
-            f"{self.DATABASE_PASSWORD}@{self.DATABASE_HOST}:"
-            f"{self.DATABASE_PORT}/{self.DATABASE_NAME}"
+        if self.DATABASE_URL:
+            self.DATABASE_URL = self.DATABASE_URL.replace("postgres://", "postgresql://", 1)
+            return self
+
+        legacy_values = (
+            self.DATABASE_USER,
+            self.DATABASE_PASSWORD,
+            self.DATABASE_HOST,
+            self.DATABASE_PORT,
+            self.DATABASE_NAME,
         )
+        if all(value is not None for value in legacy_values):
+            self.DATABASE_URL = (
+                f"postgresql+psycopg2://{self.DATABASE_USER}:"
+                f"{self.DATABASE_PASSWORD}@{self.DATABASE_HOST}:"
+                f"{self.DATABASE_PORT}/{self.DATABASE_NAME}"
+            )
+            return self
+
+        raise ValueError("Set DATABASE_URL or all DATABASE_HOST/PORT/NAME/USER/PASSWORD values.")
 
 # Tente d'initialiser les paramètres de l'application
 try:
