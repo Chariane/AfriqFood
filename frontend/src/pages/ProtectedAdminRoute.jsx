@@ -4,10 +4,10 @@ import { UserContext } from "../../contexts/UserContext"; // Importer le UserCon
 
 const ProtectedAdminRoute = ({ children }) => {
   // Utiliser le contexte pour accéder aux informations de l'utilisateur et à l'état de chargement
-  const { user, loadingUser } = useContext(UserContext); 
+  const { user, loading } = useContext(UserContext); 
 
   // Si l'état de l'utilisateur est encore en cours de chargement, ne rien afficher ou un loader
-  if (loadingUser) {
+  if (loading) {
     return null; // Ou un composant de chargement (ex: <LoadingSpinner />)
   }
 

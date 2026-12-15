@@ -28,4 +28,5 @@ app.include_router(admin_router, prefix="/admin")
 
 if __name__ == '__main__':
     import uvicorn
-    uvicorn.run("admin_services.app:app", host="0.0.0.0", port=7001, reload=True)
+    uvicorn.run("services.admin_services.app:app", host="0.0.0.0", port=7001, reload=True)
+

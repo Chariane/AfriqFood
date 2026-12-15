@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect, useContext, useRef } from "react";
 import {
     Container, Typography, Box, Button, Grid, Paper, Divider, Snackbar,
     CircularProgress, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, TextField
@@ -7,11 +7,13 @@ import MuiAlert from '@mui/material/Alert';
 import axios from "axios";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { UserContext } from "../contexts/UserContext.jsx";
+import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 
-const PAIEMENT_API_URL = process.env.REACT_APP_PAIEMENT_API_URL;
-const ORDER_API_URL = process.env.REACT_APP_ORDER_API_URL;
-const FEDAPAY_PUBLIC_KEY = process.env.REACT_APP_FEDAPAY_PUBLIC_KEY;
-const USER_API_URL = process.env.REACT_APP_USER_API_URL;
+import { apiUrl } from "../config/api";
+
+const PAIEMENT_API_URL = apiUrl(process.env.REACT_APP_PAIEMENT_API_URL);
+const ORDER_API_URL = apiUrl(process.env.REACT_APP_ORDER_API_URL);
+const USER_API_URL = apiUrl(process.env.REACT_APP_USER_API_URL);
 const TVA_RATE = 0.18;
 
 const Alert = React.forwardRef(function Alert(props, ref) {
@@ -23,6 +25,8 @@ const CheckoutPage = () => {
     const [totalPrice, setTotalPrice] = useState(0);
     const [totalTVA, setTotalTVA] = useState(0);
     const [loading, setLoading] = useState(false);
+    const [paymentSubmitting, setPaymentSubmitting] = useState(false);
+    const [paymentSuccess, setPaymentSuccess] = useState(false);
     const [snackbarOpen, setSnackbarOpen] = useState(false);
     const [snackbarMessage, setSnackbarMessage] = useState("");
     const [snackbarSeverity, setSnackbarSeverity] = useState("info");
@@ -35,10 +39,13 @@ const CheckoutPage = () => {
     const { user, token, setUser } = useContext(UserContext);
     const [searchParams] = useSearchParams();
     const orderIdFromQuery = searchParams.get("order_id");
+    const transactionIdFromQuery = searchParams.get("id") || searchParams.get("transaction_id");
+    const paymentReturnHandled = useRef(false);
 
     // Charger le panier ou la commande à payer
     useEffect(() => {
         const loadOrderDetails = async () => {
+            if (transactionIdFromQuery) return;
             setLoading(true);
             try {
                 if (orderIdFromQuery) {
@@ -103,17 +110,35 @@ const CheckoutPage = () => {
             setLoading(false);
             showSnackbar("Veuillez vous connecter pour voir les détails de la commande.", "error");
         }
-    }, [orderIdFromQuery, navigate, token]);
+    }, [orderIdFromQuery, navigate, token, transactionIdFromQuery]);
 
-    // Charger FedaPay Checkout.js si besoin
+    // FedaPay revient sur cette page avec l'identifiant de transaction.
+    // Le serveur revalide alors le statut et le montant auprès de FedaPay.
     useEffect(() => {
-        if (!window.FedaPay) {
-            const script = document.createElement("script");
-            script.src = "https://cdn.fedapay.com/checkout.js";
-            script.async = true;
-            document.body.appendChild(script);
-        }
-    }, []);
+        if (!transactionIdFromQuery || !token || paymentReturnHandled.current) return;
+        paymentReturnHandled.current = true;
+        const confirmReturnedPayment = async () => {
+            setPaymentSubmitting(true);
+            try {
+                const response = await axios.post(`${PAIEMENT_API_URL}/paiement/callback`, {
+                    transaction_id: transactionIdFromQuery,
+                });
+                if (response.data?.success) {
+                    localStorage.removeItem("cart");
+                    setPaymentSuccess(true);
+                } else {
+                    showSnackbar("Le paiement n’est pas encore confirmé. Vous pouvez vérifier son statut dans l’historique.", "warning");
+                    setTimeout(() => navigate("/order-history", { replace: true }), 2200);
+                }
+            } catch (error) {
+                showSnackbar("Le statut du paiement n’a pas pu être vérifié. Consultez l’historique avant de réessayer.", "error");
+                setTimeout(() => navigate("/order-history", { replace: true }), 2200);
+            } finally {
+                setPaymentSubmitting(false);
+            }
+        };
+        confirmReturnedPayment();
+    }, [transactionIdFromQuery, token, navigate]);
 
     const handleCloseSnackbar = (event, reason) => {
         if (reason === 'clickaway') return;
@@ -146,7 +171,7 @@ const CheckoutPage = () => {
 
             // Utiliser l'URL sans slash final
             console.log(token);
-            const response = await axios.put(`${process.env.REACT_APP_USER_API_URL}/users/me`, updatedProfile, {
+            const response = await axios.put(`${USER_API_URL}/users/me`, updatedProfile, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setUser(response.data);
@@ -177,16 +202,12 @@ const CheckoutPage = () => {
             setTimeout(() => navigate("/menu"), 2000);
             return;
         }
-        if (!FEDAPAY_PUBLIC_KEY) {
-            showSnackbar("Clé publique FedaPay non configurée. Contactez l'administrateur.", "error");
-            return;
-        }
         if (!user.first_name || !user.last_name || !user.phone_number || !user.delivery_address) {
             showSnackbar("Veuillez compléter toutes vos informations de livraison (nom, prénom, téléphone, adresse) avant de confirmer la commande.", "error");
             handleOpenProfileEditDialog();
             return;
         }
-        setLoading(true);
+        setPaymentSubmitting(true);
         try {
             // Création de la commande côté backend
             const orderResponse = await axios.post(`${ORDER_API_URL}/order/`, {
@@ -200,68 +221,35 @@ const CheckoutPage = () => {
             });
             const orderId = orderResponse.data.id;
 
-            // Calcul automatique du montant total à payer (aucune saisie utilisateur)
-            const montantPaiement = totalPrice;
-
-            // Préparation config FedaPay
-            const config = {
-                public_key: FEDAPAY_PUBLIC_KEY,
-                transaction: {
-                    amount: montantPaiement,
-                    description: `Commande #${orderId} - ${user.first_name} ${user.last_name} : ${getCartDescription()}`,
-                    currency: { iso: "XOF" },
-                    callback_url: `${PAIEMENT_API_URL}/paiement/callback`,
-                    customer: {
-                        firstname: user.first_name,
-                        lastname: user.last_name,
-                        email: user.email,
-                        phone_number: { number: user.phone_number, country: "bj" }
-                    },
-                    metadata: {
-                        commande_id: orderId,
-                        customer_phone: user.phone_number
-                    }
-                },
-                trigger: "manual",
-                onComplete: async function (response) {
-                    setLoading(false);
-                    if (response?.transaction?.status === "approved") {
-                        try {
-                            await fetch(`${PAIEMENT_API_URL}/paiement/callback`, {
-                                method: "POST",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({
-                                    transaction_id: String(response.transaction.id),
-                                    amount: response.transaction.amount,
-                                    status: response.transaction.status,
-                                    commande_id: orderId,
-                                    customer_phone: user.phone_number
-                                })
-                            });
-                            showSnackbar("Paiement réussi ! Merci pour votre commande.", "success");
-                            localStorage.removeItem("cart");
-                            setTimeout(() => navigate("/order-history"), 2000);
-                        } catch (err) {
-                            showSnackbar("Paiement validé mais erreur lors du traitement final.", "error");
-                        }
-                    } else {
-                        showSnackbar("Paiement non validé.", "warning");
-                    }
-                },
-                onClose: function () {
-                    setLoading(false);
-                }
-            };
-            if (window.FedaPay) {
-                const instance = window.FedaPay.init(config);
-                if (Array.isArray(instance)) instance.forEach(el => el.open());
-                else instance.open();
-            } else {
-                showSnackbar("FedaPay non chargé !", "error");
+            // Le serveur crée la transaction et renvoie son lien FedaPay.
+            // Une redirection de page évite les blocages du checkout embarqué.
+            const paymentResponse = await axios.post(`${PAIEMENT_API_URL}/paiement/start`, {
+                order_id: orderId,
+            }, {
+                headers: { Authorization: `Bearer ${token}` },
+            });
+            const checkoutUrl = paymentResponse.data?.checkout_url;
+            let checkoutLink;
+            try {
+                checkoutLink = new URL(checkoutUrl);
+            } catch {
+                throw new Error("FedaPay a renvoyé une URL de paiement illisible");
             }
+            const checkoutHost = checkoutLink.hostname.toLowerCase().replace(/\\.$/, "");
+            const isFedaPayHost = checkoutHost === "fedapay.com" || checkoutHost.endsWith(".fedapay.com");
+            if (checkoutLink.protocol !== "https:" || !isFedaPayHost) {
+                throw new Error("Lien de paiement FedaPay invalide");
+            }
+            window.location.assign(checkoutLink.href);
         } catch (err) {
-            showSnackbar("Erreur lors de la création de la commande ou du paiement.", "error");
-            setLoading(false);
+            setPaymentSubmitting(false);
+            console.error("Échec de préparation du paiement FedaPay :", err);
+            const paymentError = err.response?.data?.detail
+                || (err.request
+                    ? `API de paiement injoignable (${PAIEMENT_API_URL}). Vérifie que l’API principale écoute sur le port 7002.`
+                    : err.message)
+                || "Le lien de paiement n’a pas pu être préparé.";
+            showSnackbar(`${paymentError} Aucun paiement n’est confirmé.`, "error");
         }
     };
 
@@ -293,6 +281,40 @@ const CheckoutPage = () => {
 
     return (
         <Container sx={{ mt: 6, mb: 8, backgroundColor: '#FDF5E6', borderRadius: 3, p: { xs: 2, md: 5 }, boxShadow: '0px 15px 30px rgba(0, 0, 0, 0.1)' }}>
+            <Dialog
+                open={paymentSuccess}
+                onClose={() => navigate("/order-history", { replace: true })}
+                aria-labelledby="payment-success-title"
+                PaperProps={{ sx: { borderRadius: 4, p: { xs: 1, sm: 2 }, maxWidth: 520 } }}
+            >
+                <DialogContent sx={{ textAlign: "center", pt: 4 }}>
+                    <CheckCircleOutlineIcon sx={{ color: "success.main", fontSize: 58, mb: 1 }} />
+                    <Typography id="payment-success-title" variant="h5" fontWeight={800} color="#3E2723" gutterBottom>
+                        Merci pour votre commande !
+                    </Typography>
+                    <DialogContentText sx={{ mb: 1 }}>
+                        Votre paiement a bien été confirmé. Nous vous remercions d’avoir choisi AfriqFood.
+                    </DialogContentText>
+                </DialogContent>
+                <DialogActions sx={{ px: { xs: 2, sm: 3 }, pb: 3, gap: 1, flexDirection: { xs: "column", sm: "row" }, "& > :not(style)": { m: "0 !important" } }}>
+                    <Button
+                        fullWidth
+                        variant="contained"
+                        color="warning"
+                        onClick={() => navigate("/track-order", { replace: true })}
+                    >
+                        Suivre mes commandes
+                    </Button>
+                    <Button
+                        fullWidth
+                        variant="outlined"
+                        color="warning"
+                        onClick={() => navigate("/my-payments", { replace: true })}
+                    >
+                        Voir mes paiements
+                    </Button>
+                </DialogActions>
+            </Dialog>
             <Typography
                 variant="h3"
                 component="h1"
@@ -317,7 +339,7 @@ const CheckoutPage = () => {
             {cartItems.length === 0 && !loading ? (
                 <Box sx={{ textAlign: 'center', py: 8 }}>
                     <Typography variant="h5" color="text.secondary" sx={{ mb: 2 }}>
-                        Votre panier est vide. 😔
+                        Votre panier est vide.
                     </Typography>
                     <Typography variant="body1" color="text.secondary">
                         Découvrez nos délicieux <Link to="/menus" style={{ color: '#E65100', textDecoration: 'none', fontWeight: 'bold' }}>menus</Link> et ajoutez-y des articles !
@@ -442,7 +464,7 @@ const CheckoutPage = () => {
                                 fullWidth
                                 size="large"
                                 onClick={handlePlaceOrder}
-                                disabled={loading || cartItems.length === 0}
+                                disabled={loading || paymentSubmitting || cartItems.length === 0}
                                 sx={{
                                     mt: 2,
                                     borderRadius: 50,
@@ -456,7 +478,7 @@ const CheckoutPage = () => {
                                     },
                                 }}
                             >
-                                {loading ? <CircularProgress size={24} color="inherit" /> : "Confirmer et Payer"}
+                                {paymentSubmitting ? <CircularProgress size={24} color="inherit" /> : "Confirmer et Payer"}
                             </Button>
                         </Paper>
                     </Grid>

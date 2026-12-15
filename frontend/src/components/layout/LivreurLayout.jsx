@@ -96,13 +96,13 @@ const LivreurLayout = () => {
                             component="div"
                             sx={{
                                 fontWeight: "bold",
-                                color: "#FFD700", // Couleur or pour Lytefood Livreur
+                                color: "#FFD700", // Couleur or pour AfriqFood Livreur
                                 letterSpacing: 1.5,
                                 textShadow: '1px 1px 2px rgba(0,0,0,0.3)',
                                 mr: { xs: 2, sm: 4 }, // Marge à droite du titre (responsif)
                             }}
                         >
-                            <DeliveryDiningIcon sx={{ mr: 1 }} /> Lytefood Livreur
+                            <DeliveryDiningIcon sx={{ mr: 1 }} /> AfriqFood Livreur
                         </Typography>
                     </Link>
 
@@ -169,10 +169,10 @@ const LivreurLayout = () => {
                 }}
             >
                 <Typography variant="body2">
-                    © {new Date().getFullYear()} Lytefood Livreur. Tous droits réservés.
+                    © {new Date().getFullYear()} AfriqFood Livreur. Tous droits réservés.
                 </Typography>
                 <Typography variant="caption" sx={{ color: 'rgba(255, 255, 255, 0.7)' }}>
-                    Version 1.0.0 | Développé avec 🧡 au Bénin.
+                    Version 1.0.0 | Développé au Bénin.
                 </Typography>
             </Box>
         </Box>

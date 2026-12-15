@@ -27,4 +27,4 @@ app.include_router(livreur_router, prefix="/livreur")
 
 if __name__ == '__main__':
     import uvicorn
-    uvicorn.run("livreur_services.app:app", host="0.0.0.0", port=7004, reload=True)
+    uvicorn.run("services.livreur_services.app:app", host="0.0.0.0", port=7004, reload=True)

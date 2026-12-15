@@ -16,7 +16,9 @@ import OrderCard from '../components/OrderCard'; // Assurez-vous que OrderCard p
 import { useLocation, useNavigate } from 'react-router-dom';
 
 // URL de votre microservice de livreur depuis .env
-const LIVREUR_API_URL = process.env.REACT_APP_LIVREUR_API_URL;
+import { apiUrl } from "../config/api";
+
+const LIVREUR_API_URL = apiUrl(process.env.REACT_APP_LIVREUR_API_URL);
 
 // Composant Alert pour le Snackbar
 const Alert = React.forwardRef(function Alert(props, ref) {

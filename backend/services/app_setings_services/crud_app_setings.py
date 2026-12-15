@@ -79,16 +79,16 @@ class CRUDAppSettings:
         if not settings_entry:
             default_settings = FooterSettings(
                 id=1,
-                address="123 Rue de la Gourmandise, Cotonou, Bénin",
-                phone_number="+22997000000",
-                email="contact@lytefood.com",
-                title="Bienvenue chez Lytefood : Notre Histoire",
-                history_title="Des Débuts Modestes aux Saveurs Inoubliables",
-                history_content="Lytefood a vu le jour en 2010, né de la vision d'un passionné de gastronomie africaine désireux de partager les richesses culinaires du Bénin. Ce qui a débuté comme un petit stand de street food est rapidement devenu un restaurant apprécié, fondé sur la fraîcheur des ingrédients locaux et des recettes traditionnelles revisitées.",
-                restaurant_today_title="Lytefood Aujourd'hui : Un Voyage Culinaire",
-                restaurant_today_content="Aujourd'hui, Lytefood est une destination incontournable pour les amateurs de bonne chère. Nous offrons une carte variée, allant des classiques béninois aux créations modernes, le tout dans une ambiance conviviale et chaleureuse. Notre engagement envers la qualité et le service client reste notre priorité.",
-                achievements_title="Nos Récompenses et Votre Fidélité",
-                achievements_content="Nous sommes fiers d'avoir reçu le prix du 'Meilleur Restaurant de Cuisine Locale' en 2022 et d'être salués par la critique pour notre innovation. Mais notre plus grande réussite reste la fidélité de nos clients, qui nous poussent chaque jour à nous surpasser. Merci de faire partie de l'aventure Lytefood !",
+                address=None,
+                phone_number=None,
+                email=None,
+                title="AfriqFood — les saveurs africaines à portée de commande",
+                history_title="Notre histoire",
+                history_content="AfriqFood est une plateforme de commande et de livraison qui met en avant des plats inspirés des cuisines africaines et facilite le parcours entre la découverte du menu et la livraison.",
+                restaurant_today_title="AfriqFood Aujourd'hui : Un Voyage Culinaire",
+                restaurant_today_content="AfriqFood met en valeur des plats inspirés des cuisines africaines et simplifie le parcours de commande, de la découverte du menu jusqu'à la livraison.",
+                achievements_title="Nos engagements",
+                achievements_content="Notre engagement est de valoriser les cuisines africaines et de rendre la commande de repas simple et agréable.",
             )
             db.add(default_settings)
             db.commit()

@@ -16,24 +16,26 @@ import { useNavigate } from "react-router-dom";
 import axios from 'axios';
 
 // Utilise l'URL du microservice super_admin depuis le .env
-const SUPER_ADMIN_API_URL = process.env.REACT_APP_SUPER_ADMIN_API_URL;
+import { apiUrl } from "../config/api";
+
+const SUPER_ADMIN_API_URL = apiUrl(process.env.REACT_APP_SUPER_ADMIN_API_URL);
 
 // Valeurs par défaut pour le footer
 const defaultFooterContactSettings = {
-    address: "123 Rue de la Gourmandise, Cotonou, Bénin",
-    phone_number: "+229 97 00 00 00",
-    email: "contact@lytefood.com",
+    address: "",
+    phone_number: "",
+    email: "",
 };
 
 // Valeurs par défaut pour la page "À propos"
 const defaultAboutSettings = {
-    title: "À propos de Lytefood : Notre Histoire",
-    history_title: "Notre parcours depuis le début",
-    history_content: "Fondée en 2023, Lytefood a commencé avec une vision simple : apporter des repas de qualité supérieure directement à votre porte. De modestes débuts, nous avons grandi pour devenir un service de livraison de référence, en nous engageant toujours envers l'excellence culinaire et la satisfaction de nos clients. Chaque plat est une histoire, chaque livraison une promesse.",
-    restaurant_today_title: "Lytefood aujourd'hui",
-    restaurant_today_content: "Aujourd'hui, Lytefood est plus qu'un simple service de livraison. Nous sommes une communauté de passionnés de cuisine, de chefs talentueux et de livreurs dévoués, tous unis par l'amour de la bonne nourriture. Nous sélectionnons rigoureusement nos partenaires restaurants et mettons tout en œuvre pour vous offrir une expérience culinaire inoubliable, à chaque commande. Notre technologie avancée garantit des livraisons rapides et efficaces.",
-    achievements_title: "Nos réussites et valeurs",
-    achievements_content: "Depuis notre lancement, nous sommes fiers d'avoir servi des milliers de clients satisfaits et d'avoir noué des partenariats solides avec les meilleurs restaurants locaux. Nos valeurs fondamentales sont l'innovation, la qualité, la fiabilité et le service client exceptionnel. Nous nous efforçons constamment d'améliorer nos services et de dépasser vos attentes, en vous proposant toujours plus de choix et de saveurs.",
+    title: "AfriqFood — les saveurs africaines à portée de commande",
+    history_title: "Notre histoire",
+    history_content: "AfriqFood est une plateforme de commande et de livraison qui met en avant des plats inspirés des cuisines africaines. Elle permet de découvrir les menus et de suivre les étapes d'une commande.",
+    restaurant_today_title: "AfriqFood aujourd'hui",
+    restaurant_today_content: "AfriqFood réunit dans un même parcours la découverte des menus, la commande et la livraison de plats inspirés des cuisines africaines.",
+    achievements_title: "Nos engagements",
+    achievements_content: "Notre engagement : mettre en valeur les cuisines africaines, présenter les plats avec soin et proposer un parcours de commande clair.",
 };
 
 const AppSettingsManagementPage = () => {
@@ -266,7 +268,7 @@ const AppSettingsManagementPage = () => {
                     />
                     <TextField
                         fullWidth
-                        label="Titre de la section 'Lytefood aujourd'hui'"
+                        label="Titre de la section 'AfriqFood aujourd'hui'"
                         name="restaurant_today_title"
                         value={aboutSettings.restaurant_today_title}
                         onChange={(e) => handleChange(e, "about")}
@@ -276,7 +278,7 @@ const AppSettingsManagementPage = () => {
                     />
                     <TextField
                         fullWidth
-                        label="Contenu de la section 'Lytefood aujourd'hui'"
+                        label="Contenu de la section 'AfriqFood aujourd'hui'"
                         name="restaurant_today_content"
                         value={aboutSettings.restaurant_today_content}
                         onChange={(e) => handleChange(e, "about")}
@@ -288,7 +290,7 @@ const AppSettingsManagementPage = () => {
                     />
                     <TextField
                         fullWidth
-                        label="Titre de la section 'Nos réussites et valeurs'"
+                        label="Titre de la section 'Nos engagements'"
                         name="achievements_title"
                         value={aboutSettings.achievements_title}
                         onChange={(e) => handleChange(e, "about")}
@@ -298,7 +300,7 @@ const AppSettingsManagementPage = () => {
                     />
                     <TextField
                         fullWidth
-                        label="Contenu de la section 'Nos réussites et valeurs'"
+                        label="Contenu de la section 'Nos engagements'"
                         name="achievements_content"
                         value={aboutSettings.achievements_content}
                         onChange={(e) => handleChange(e, "about")}

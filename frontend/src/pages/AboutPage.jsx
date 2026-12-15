@@ -7,7 +7,9 @@ import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import axios from 'axios';
 
 // Utilise l'URL du microservice super_admin pour le contenu "À propos"
-const SETTINGS_API_URL = process.env.REACT_APP_SETTINGS_API_URL;
+import { apiUrl } from "../config/api";
+
+const SETTINGS_API_URL = apiUrl(process.env.REACT_APP_SETTINGS_API_URL);
 
 const AboutPage = () => {
     const [aboutContent, setAboutContent] = useState(null);
@@ -26,13 +28,13 @@ const AboutPage = () => {
                 console.error("Erreur lors de la récupération du contenu 'À propos' :", err);
                 setError("Échec du chargement du contenu de la page 'À propos'. Affichage des informations par défaut.");
                 setAboutContent({
-                    title: "À propos de Lytefood : Notre Histoire",
-                    history_title: "Notre parcours depuis le début",
-                    history_content: "Fondée en 2023, Lytefood a commencé avec une vision simple : apporter des repas de qualité supérieure directement à votre porte. De modestes débuts, nous avons grandi pour devenir un service de livraison de référence, en nous engageant toujours envers l'excellence culinaire et la satisfaction de nos clients. Chaque plat est une histoire, chaque livraison une promesse.",
-                    restaurant_today_title: "Lytefood aujourd'hui",
-                    restaurant_today_content: "Aujourd'hui, Lytefood est plus qu'un simple service de livraison. Nous sommes une communauté de passionnés de cuisine, de chefs talentueux et de livreurs dévoués, tous unis par l'amour de la bonne nourriture. Nous sélectionnons rigoureusement nos partenaires restaurants et mettons tout en œuvre pour vous offrir une expérience culinaire inoubliable, à chaque commande. Notre technologie avancée garantit des livraisons rapides et efficaces.",
-                    achievements_title: "Nos réussites et valeurs",
-                    achievements_content: "Depuis notre lancement, nous sommes fiers d'avoir servi des milliers de clients satisfaits et d'avoir noué des partenariats solides avec les meilleurs restaurants locaux. Nos valeurs fondamentales sont l'innovation, la qualité, la fiabilité et le service client exceptionnel. Nous nous efforçons constamment d'améliorer nos services et de dépasser vos attentes, en vous proposant toujours plus de choix et de saveurs.",
+                    title: "AfriqFood — les saveurs africaines à portée de commande",
+                    history_title: "Notre histoire",
+                    history_content: "AfriqFood est une plateforme de commande et de livraison qui met en avant des plats inspirés des cuisines africaines. Elle permet de découvrir les menus et de suivre les étapes d'une commande.",
+                    restaurant_today_title: "AfriqFood aujourd'hui",
+                    restaurant_today_content: "AfriqFood réunit dans un même parcours la découverte des menus, la commande et la livraison de plats inspirés des cuisines africaines.",
+                    achievements_title: "Nos engagements",
+                    achievements_content: "Notre engagement : mettre en valeur les cuisines africaines, présenter les plats avec soin et proposer un parcours de commande clair.",
                 });
             } finally {
                 setLoading(false);
@@ -52,10 +54,10 @@ const AboutPage = () => {
     }
 
     const currentAboutContent = aboutContent || {
-        title: "À propos de Lytefood",
+        title: "À propos d’AfriqFood",
         history_title: "Notre Histoire",
         history_content: "Contenu de l'histoire par défaut.",
-        restaurant_today_title: "Lytefood Aujourd'hui",
+        restaurant_today_title: "AfriqFood Aujourd'hui",
         restaurant_today_content: "Contenu actuel du restaurant par défaut.",
         achievements_title: "Nos Accomplissements",
         achievements_content: "Contenu des accomplissements par défaut."

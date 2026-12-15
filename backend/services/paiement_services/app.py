@@ -27,4 +27,4 @@ app.include_router(paiement_router, prefix="/paiement")
 
 if __name__ == '__main__':
     import uvicorn
-    uvicorn.run("paiement_services.app:app", host="0.0.0.0", port=7007, reload=True)
+    uvicorn.run("services.paiement_services.app:app", host="0.0.0.0", port=7007, reload=True)

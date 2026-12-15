@@ -27,9 +27,11 @@ import { useLocation, Link, useNavigate } from "react-router-dom";
 import { styled, keyframes } from '@mui/system';
 
 // Utilisation des URLs des microservices depuis le .env
-const MENU_API_URL = process.env.REACT_APP_MENU_API_URL;
-const CATEGORIE_API_URL = process.env.REACT_APP_CATEGORIE_API_URL;
-const STATIC_URL = process.env.REACT_APP_STATIC_URL;
+import { apiUrl, staticUrl } from "../config/api";
+
+const MENU_API_URL = apiUrl(process.env.REACT_APP_MENU_API_URL);
+const CATEGORIE_API_URL = apiUrl(process.env.REACT_APP_CATEGORIE_API_URL);
+const STATIC_URL = staticUrl(process.env.REACT_APP_STATIC_URL);
 
 // Composant Alert pour le Snackbar
 const Alert = React.forwardRef(function Alert(props, ref) {
@@ -43,7 +45,9 @@ const scrollHorizontalText = keyframes`
 `;
 
 // Composant stylisé pour la description animée
-const AnimatedDescription = styled(Typography)(({ theme, isScrolling, textWidth }) => {
+const AnimatedDescription = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== 'isScrolling' && prop !== 'textWidth',
+})(({ theme, isScrolling, textWidth }) => {
   return {
     fontSize: '0.95rem',
     lineHeight: 1.6,
@@ -449,7 +453,7 @@ const MenuPage = () => {
           {categoriesToShow.length === 0 && (
             <Box sx={{ textAlign: 'center', py: 8 }}>
               <Typography variant="h5" color="text.secondary" sx={{ mb: 2 }}>
-                Aucun menu trouvé pour votre recherche ou filtre. 😔
+                Aucun menu trouvé pour votre recherche ou filtre.
               </Typography>
               <Typography variant="body1" color="text.secondary">
                 Essayez un autre mot-clé ou filtre, ou <Link to="/menu" style={{ color: '#E65100', textDecoration: 'none', fontWeight: 'bold' }}>explorez tous nos menus</Link>.
@@ -469,7 +473,7 @@ const MenuPage = () => {
                     fontWeight="bold"
                     sx={{ letterSpacing: 2, textTransform: 'uppercase', px: 2, fontSize: { xs: '1.5rem', sm: '2rem' } }}
                   >
-                    ✨ {category.name} ✨
+                    {category.name}
                   </Typography>
                 </Paper>
                 <Box

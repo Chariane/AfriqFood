@@ -6,7 +6,9 @@ import axios from 'axios';
 import { UserContext } from '../contexts/UserContext.jsx';
 
 // Assurez-vous que cette URL pointe vers le microservice du Super Admin
-const API_BASE_URL = process.env.REACT_APP_SUPER_ADMIN_API_URL;
+import { apiUrl } from "../config/api";
+
+const API_BASE_URL = apiUrl(process.env.REACT_APP_SUPER_ADMIN_API_URL);
 
 const UserManagementPage = () => {
     const { token, isSuperAdmin } = useContext(UserContext);

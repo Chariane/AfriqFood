@@ -63,7 +63,7 @@ const SuperAdminLayout = () => {
               mr: 4,
             }}
           >
-            SUPER ADMIN Lytefood
+            SUPER ADMIN AfriqFood
           </Typography>
 
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
@@ -113,7 +113,7 @@ const SuperAdminLayout = () => {
         }}
       >
         <Typography variant="body2">
-          © {new Date().getFullYear()} Tableau de Bord Super Admin · Lytefood
+          © {new Date().getFullYear()} Tableau de Bord Super Admin · AfriqFood
         </Typography>
       </Box>
     </Box>

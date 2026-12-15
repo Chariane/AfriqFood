@@ -5,7 +5,9 @@ import { UserContext } from '../contexts/UserContext.jsx';
 import { useNavigate, Link } from "react-router-dom";
 
 // Utilise l'URL du microservice order depuis le .env
-const ORDER_API_URL = process.env.REACT_APP_ORDER_API_URL;
+import { apiUrl } from "../config/api";
+
+const ORDER_API_URL = apiUrl(process.env.REACT_APP_ORDER_API_URL);
 
 // NOUVEAU : Ajout de 'en_chemin' et harmonisation des noms de clés avec l'énumération DB
 const statusColors = {
@@ -42,9 +44,7 @@ const OrderHistoryPage = () => {
                 });
                 console.log("Données brutes des commandes reçues du backend:", res.data);
 
-                // MODIFICATION CLÉ ICI : Afficher UNIQUEMENT les commandes "livré"
-                const deliveredOrders = res.data.filter(order => order.status === "livré");
-                setOrders(deliveredOrders);
+                setOrders(res.data);
 
             } catch (err) {
                 console.error("Erreur lors de la récupération de l'historique des commandes:", err.response?.data || err.message);
@@ -92,15 +92,15 @@ const OrderHistoryPage = () => {
         return (
             <Container sx={{ mt: 4, textAlign: 'center' }}>
                 <Typography variant="h5" color="text.secondary" sx={{ mb: 2 }}>
-                    Aucune commande livrée trouvée dans votre historique pour le moment. 😟
+                    Aucune commande trouvée dans votre historique pour le moment.
                 </Typography>
                 <Typography variant="body1" color="text.secondary">
-                    Commencez à explorer nos <Link to="/menu" style={{ color: '#E65100', textDecoration: 'none', fontWeight: 'bold' }}>délicieux menus</Link> dès maintenant !
+                    Commencez à explorer nos <Link to="/menus" style={{ color: '#E65100', textDecoration: 'none', fontWeight: 'bold' }}>délicieux menus</Link> dès maintenant !
                 </Typography>
                 <Button
                     variant="contained"
                     color="warning"
-                    onClick={() => navigate("/menu")}
+                    onClick={() => navigate("/menus")}
                     sx={{ mt: 3, fontWeight: 'bold' }}
                 >
                     Commander un plat
@@ -129,7 +129,7 @@ const OrderHistoryPage = () => {
                     fontSize: { xs: '2.5rem', sm: '3rem', md: '3.5rem' },
                 }}
             >
-                Historique de mes Commandes Livrées {/* Titre plus spécifique */}
+                Historique de mes commandes
             </Typography>
             <List>
                 {orders.map(order => (

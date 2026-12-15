@@ -28,4 +28,4 @@ app.include_router(category_router, prefix="/categories")
 
 if __name__ == '__main__':
     import uvicorn
-    uvicorn.run("categorie_services.app:app", host="0.0.0.0", port=7003, reload=True)
+    uvicorn.run("services.categorie_services.app:app", host="0.0.0.0", port=7003, reload=True)

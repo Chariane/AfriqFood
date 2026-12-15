@@ -30,8 +30,10 @@ import {
 import { UserContext } from '../contexts/UserContext.jsx';
 
 // URLs depuis .env
-const ADMIN_API_URL = process.env.REACT_APP_ADMIN_API_URL;
-const PAIEMENT_API_URL = process.env.REACT_APP_PAIEMENT_API_URL;
+import { apiUrl } from "../config/api";
+
+const ADMIN_API_URL = apiUrl(process.env.REACT_APP_ADMIN_API_URL);
+const PAIEMENT_API_URL = apiUrl(process.env.REACT_APP_PAIEMENT_API_URL);
 
 // IMPORTANT: Mise à jour des options de statut pour inclure 'en_chemin'
 // Assurez-vous que l'ordre des statuts est logique pour les transitions possibles par l'admin.

@@ -21,7 +21,9 @@ import axios from "axios";
 import { UserContext } from "../contexts/UserContext";
 
 // Utilise l'URL du microservice super_admin
-const SUPER_ADMIN_API_URL = process.env.REACT_APP_SUPER_ADMIN_API_URL;
+import { apiUrl } from "../config/api";
+
+const SUPER_ADMIN_API_URL = apiUrl(process.env.REACT_APP_SUPER_ADMIN_API_URL);
 
 const statusOptions = [
   { value: "en_attente", label: "En attente" },

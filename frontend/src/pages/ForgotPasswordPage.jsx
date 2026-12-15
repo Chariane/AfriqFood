@@ -11,7 +11,9 @@ import {
 import axios from "axios";
 
 // Utilise l'URL du microservice auth depuis le .env
-const AUTH_API_URL = process.env.REACT_APP_AUTH_API_URL;
+import { apiUrl } from "../config/api";
+
+const AUTH_API_URL = apiUrl(process.env.REACT_APP_AUTH_API_URL);
 
 const ForgotPassword = () => {
   const [step, setStep] = useState(1);

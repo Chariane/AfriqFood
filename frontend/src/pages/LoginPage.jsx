@@ -16,8 +16,10 @@ import { useNavigate, Link } from "react-router-dom";
 import { UserContext } from "../contexts/UserContext.jsx";
 
 // Utilise l'URL du microservice auth depuis le .env
-const AUTH_API_URL = process.env.REACT_APP_AUTH_API_URL;
-const USER_API_URL = process.env.REACT_APP_USER_API_URL;
+import { apiUrl } from "../config/api";
+
+const AUTH_API_URL = apiUrl(process.env.REACT_APP_AUTH_API_URL);
+const USER_API_URL = apiUrl(process.env.REACT_APP_USER_API_URL);
 const MIN_PASSWORD_LENGTH = 8;
 
 const Alert = React.forwardRef(function Alert(props, ref) {

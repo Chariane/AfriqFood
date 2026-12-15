@@ -21,13 +21,15 @@ import SaveIcon from "@mui/icons-material/Save";
 import { UserContext } from '../contexts/UserContext.jsx';
 import { styled, keyframes } from '@mui/system';
 
+import { apiUrl, staticUrl } from "../config/api";
+
 const Alert = React.forwardRef(function Alert(props, ref) {
   return <MuiAlert elevation={6} ref={ref} variant="filled" {...props} />;
 });
 
-const MENU_API_URL = process.env.REACT_APP_MENU_API_URL;
-const CATEGORY_API_URL = process.env.REACT_APP_CATEGORY_API_URL;
-const STATIC_URL = process.env.REACT_APP_STATIC_URL;
+const MENU_API_URL = apiUrl(process.env.REACT_APP_MENU_API_URL);
+const CATEGORY_API_URL = apiUrl(process.env.REACT_APP_CATEGORY_API_URL);
+const STATIC_URL = staticUrl(process.env.REACT_APP_STATIC_URL);
 
 // Définition de l'animation de défilement horizontal du texte
 const scrollHorizontalText = keyframes`
@@ -493,7 +495,7 @@ const MenuManagement = () => {
             return (
               <Box key={category.id} sx={{ mb: 4 }}>
                 <Typography variant="h6" sx={{ mt: 2, mb: 1.5, color: "#8B4513", fontWeight: "bold", borderBottom: '1px solid #FFD700', pb: 0.5 }}>
-                  🍽️ {category.name}
+                  {category.name}
                 </Typography>
                 {menusOfCategory.length === 0 ? (
                   <Typography variant="body2" color="text.secondary" sx={{ fontStyle: 'italic', ml: 2 }}>

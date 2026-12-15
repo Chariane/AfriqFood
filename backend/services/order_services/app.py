@@ -27,4 +27,4 @@ app.include_router(order_router, prefix="/order")
 
 if __name__ == '__main__':
     import uvicorn
-    uvicorn.run("order_services.app:app", host="0.0.0.0", port=7006, reload=True)
+    uvicorn.run("services.order_services.app:app", host="0.0.0.0", port=7006, reload=True)

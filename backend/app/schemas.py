@@ -76,7 +76,7 @@ class TokenData(BaseModel):
 # ----------------------------------------
 
 class CategoryBase(BaseModel):
-    name: str = Field(..., min_length=1, max_length=50, pattern=NAME_REGEX)
+    name: str = Field(..., min_length=1, max_length=50, pattern=r"^[a-zA-ZÀ-ÿ\s&'-]+$")
 
 class CategoryCreate(CategoryBase):
     pass

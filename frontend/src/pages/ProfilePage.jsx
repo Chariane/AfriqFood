@@ -15,7 +15,9 @@ import { useNavigate } from "react-router-dom";
 import { UserContext } from "../contexts/UserContext";
 
 // Utilise l'URL du microservice user depuis le .env
-const USER_API_URL = process.env.REACT_APP_USER_API_URL;
+import { apiUrl } from "../config/api";
+
+const USER_API_URL = apiUrl(process.env.REACT_APP_USER_API_URL);
 
 const Alert = React.forwardRef(function Alert(props, ref) {
     return <MuiAlert elevation={6} ref={ref} variant="filled" {...props} />;

@@ -19,7 +19,9 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { useNavigate, Link } from "react-router-dom";
 
 // Mise à jour : utilise l'URL du microservice menu pour les images
-const STATIC_URL = process.env.REACT_APP_STATIC_URL;
+import { staticUrl } from "../config/api";
+
+const STATIC_URL = staticUrl(process.env.REACT_APP_STATIC_URL);
 
 const Alert = React.forwardRef(function Alert(props, ref) {
   return <MuiAlert elevation={6} ref={ref} variant="filled" {...props} />;
@@ -136,7 +138,7 @@ const CartPage = () => {
       {cartItems.length === 0 ? (
         <Box sx={{ textAlign: 'center', py: 8 }}>
           <Typography variant="h5" color="text.secondary" sx={{ mb: 2 }}>
-            Votre panier est vide. 😔
+            Votre panier est vide.
           </Typography>
           <Typography variant="body1" color="text.secondary">
             Découvrez nos délicieux <Link to="/menus" style={{ color: '#E65100', textDecoration: 'none', fontWeight: 'bold' }}>menus</Link> et ajoutez-y des articles !

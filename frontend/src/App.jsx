@@ -24,6 +24,7 @@ import ForgotPasswordPage from "./pages/ForgotPasswordPage.jsx";
 import AboutPage from './pages/AboutPage';
 import CheckoutPage from "./pages/CheckoutPage.jsx";
 import OrderHistoryPage from "./pages/OrderHistoryPage.jsx";
+import MyPaymentsPage from "./pages/MyPaymentsPage.jsx";
 import TrackOrderPage from "./pages/TrackOrderPage.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
 import AppSettingsManagementPage from "./pages/AppSettingsManagementPage.jsx";
@@ -60,6 +61,7 @@ function App() {
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/order-history" element={<OrderHistoryPage />} />
+          <Route path="/my-payments" element={<MyPaymentsPage />} />
           <Route path="/track-order" element={<TrackOrderPage />} />
           {/* Possibilité future : /orders/:id */}
         </Route>

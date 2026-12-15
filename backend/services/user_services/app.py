@@ -28,4 +28,4 @@ app.include_router(user_router, prefix="/users")
 
 if __name__ == '__main__':
     import uvicorn
-    uvicorn.run("user_services.app:app", host="0.0.0.0", port=7009, reload=True)
+    uvicorn.run("services.user_services.app:app", host="0.0.0.0", port=7009, reload=True)

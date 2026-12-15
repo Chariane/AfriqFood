@@ -28,8 +28,10 @@ import {
 } from '@mui/material';
 import { UserContext } from '../contexts/UserContext.jsx'; // Assurez-vous que le chemin est correct
 
-const ADMIN_API_URL = process.env.REACT_APP_ADMIN_API_URL;
-const PAIEMENT_API_URL = process.env.REACT_APP_PAIEMENT_API_URL;
+import { apiUrl } from "../config/api";
+
+const ADMIN_API_URL = apiUrl(process.env.REACT_APP_ADMIN_API_URL);
+const PAIEMENT_API_URL = apiUrl(process.env.REACT_APP_PAIEMENT_API_URL);
 
 const STATUS_OPTIONS_FOR_PREPARATION = [
     { value: 'en_preparation', label: 'En préparation', disabled: true }, // Statut initial de cette page

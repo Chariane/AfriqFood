@@ -37,10 +37,11 @@ class Settings(BaseSettings):
     EMAIL_USERNAME: EmailStr
     EMAIL_PASSWORD: str
 
-    # --- Clés API pour le service de paiement Faydapay ---
-    FEDAPAY_PUBLIC_KEY: str
-    FEDAPAY_SECRET_KEY: str
-    FEDAPAY_API_BASE_URL: str
+    # --- Clés API FedaPay : optionnelles pour laisser l'API démarrer.
+    # Seules les routes de paiement en ont besoin.
+    FEDAPAY_PUBLIC_KEY: str | None = None
+    FEDAPAY_SECRET_KEY: str | None = None
+    FEDAPAY_API_BASE_URL: str = "https://sandbox-api.fedapay.com"
 
     @model_validator(mode="after")
     def build_database_url(self):

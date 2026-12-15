@@ -5,8 +5,10 @@ import { Link, useLocation } from 'react-router-dom';
 import axios from 'axios';
 
 // URL de votre microservice de paiement (doit être définie dans .env ou similaire)
-const PAIEMENT_API_URL = process.env.REACT_APP_PAIEMENT_API_URL;
-const AUTH_API_URL = process.env.REACT_APP_AUTH_API_URL; // Pour get_current_user
+import { apiUrl } from "../config/api";
+
+const PAIEMENT_API_URL = apiUrl(process.env.REACT_APP_PAIEMENT_API_URL);
+const AUTH_API_URL = apiUrl(process.env.REACT_APP_AUTH_API_URL); // Pour get_current_user
 
 const PaymentSimulatedSuccessPage = () => {
     const location = useLocation();

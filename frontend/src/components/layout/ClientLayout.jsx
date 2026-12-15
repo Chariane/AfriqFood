@@ -36,7 +36,9 @@ import {
     CircularProgress,
     Alert
 } from "@mui/material";
-const SETTINGS_API_URL = process.env.REACT_APP_SETTINGS_API_URL;
+import { apiUrl } from "../../config/api";
+
+const SETTINGS_API_URL = apiUrl(process.env.REACT_APP_SETTINGS_API_URL);
 const ClientLayout = () => {
     // Récupération des informations utilisateur depuis le contexte
     const { user, logout, isAuthenticated, isAdmin, isSuperAdmin } = useContext(UserContext);
@@ -67,16 +69,16 @@ const ClientLayout = () => {
                 setErrorFooter("Échec du chargement des informations du pied de page. Affichage des informations par défaut.");
                 // Définition de valeurs par défaut complètes en cas d'erreur
                 setFooterSettings({
-                    address: "123 Rue de la Gourmandise, Cotonou, Bénin",
-                    phone_number: "+229 97 00 00 00",
-                    email: "contact@lytefood.com",
-                    title: "À propos de Lytefood : Notre Histoire",
+                    address: "",
+                    phone_number: "",
+                    email: "",
+                    title: "AfriqFood — les saveurs africaines à portée de commande",
                     history_title: "Notre parcours depuis le début",
-                    history_content: "Fondée en 2023, Lytefood a commencé avec une vision simple : apporter des repas de qualité supérieure directement à votre porte. De modestes débuts, nous avons grandi pour devenir un service de livraison de référence, en nous engageant toujours envers l'excellence culinaire et la satisfaction de nos clients. Chaque plat est une histoire, chaque livraison une promesse.",
-                    restaurant_today_title: "Lytefood aujourd'hui",
-                    restaurant_today_content: "Aujourd'hui, Lytefood est plus qu'un simple service de livraison. Nous sommes une communauté de passionnés de cuisine, de chefs talentueux et de livreurs dévoués, tous unis par l'amour de la bonne nourriture. Nous sélectionnons rigoureusement nos partenaires restaurants et mettons tout en œuvre pour vous offrir une expérience culinaire inoubliable, à chaque commande. Notre technologie avancée garantit des livraisons rapides et efficaces.",
+                    history_content: "AfriqFood est une plateforme de commande et de livraison qui met en avant des plats inspirés des cuisines africaines. Elle permet de découvrir les menus et de suivre les étapes d'une commande.",
+                    restaurant_today_title: "AfriqFood aujourd'hui",
+                    restaurant_today_content: "AfriqFood réunit dans un même parcours la découverte des menus, la commande et la livraison de plats inspirés des cuisines africaines.",
                     achievements_title: "Nos réussites et valeurs",
-                    achievements_content: "Depuis notre lancement, nous sommes fiers d'avoir servi des milliers de clients satisfaits et d'avoir noué des partenariats solides avec les meilleurs restaurants locaux. Nos valeurs fondamentales sont l'innovation, la qualité, la fiabilité et le service client exceptionnel. Nous nous efforçons constamment d'améliorer nos services et de dépasser vos attentes, en vous proposant toujours plus de choix et de saveurs.",
+                    achievements_content: "Notre engagement : mettre en valeur les cuisines africaines, présenter les plats avec soin et proposer un parcours de commande clair.",
                 });
             } finally {
                 setLoadingFooter(false);
@@ -130,7 +132,7 @@ const ClientLayout = () => {
                                 textShadow: '1px 1px 2px rgba(0,0,0,0.3)',
                             }}
                         >
-                            Lytefood
+                            AfriqFood
                         </Typography>
                     </Link>
 
@@ -302,7 +304,7 @@ const ClientLayout = () => {
             >
                 <Container maxWidth="sm">
                     <Typography variant="h6" gutterBottom sx={{ fontWeight: 'bold', color: '#FFD700', mb: 1 }}>
-                        Lytefood
+                        AfriqFood
                     </Typography>
 
                     {loadingFooter ? (
@@ -314,25 +316,29 @@ const ClientLayout = () => {
                                     {errorFooter}
                                 </Alert>
                             )}
-                            <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, justifyContent: 'center', gap: { xs: 1, sm: 3 }, mb: 2 }}>
-                                <Typography variant="body2" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.5, color: "rgba(255,255,255,0.8)" }}>
-                                    <LocationOnIcon fontSize="small" sx={{ color: '#FFD700' }} />
-                                    {footerSettings?.address || "N/A"}
-                                </Typography>
-                                <Typography variant="body2" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.5, color: "rgba(255,255,255,0.8)" }}>
-                                    <PhoneIcon fontSize="small" sx={{ color: '#FFD700' }} />
-                                    {footerSettings?.phone_number || "N/A"}
-                                </Typography>
-                                <Typography variant="body2" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.5, color: "rgba(255,255,255,0.8)" }}>
-                                    <EmailIcon fontSize="small" sx={{ color: '#FFD700' }} />
-                                    {footerSettings?.email || "N/A"}
-                                </Typography>
-                            </Box>
+                            {[
+                                { value: footerSettings?.address, Icon: LocationOnIcon },
+                                { value: footerSettings?.phone_number, Icon: PhoneIcon },
+                                { value: footerSettings?.email, Icon: EmailIcon },
+                            ].filter(({ value }) => value?.trim()).length > 0 && (
+                                <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, justifyContent: 'center', gap: { xs: 1, sm: 3 }, mb: 2 }}>
+                                    {[
+                                        { value: footerSettings?.address, Icon: LocationOnIcon },
+                                        { value: footerSettings?.phone_number, Icon: PhoneIcon },
+                                        { value: footerSettings?.email, Icon: EmailIcon },
+                                    ].filter(({ value }) => value?.trim()).map(({ value, Icon }) => (
+                                        <Typography key={value} variant="body2" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.5, color: "rgba(255,255,255,0.8)" }}>
+                                            <Icon fontSize="small" sx={{ color: '#FFD700' }} />
+                                            {value}
+                                        </Typography>
+                                    ))}
+                                </Box>
+                            )}
                         </Box>
                     )}
 
                     <Typography variant="caption" sx={{ mt: 1, display: 'block', color: 'rgba(255,255,255,0.6)', fontSize: '0.75rem' }}>
-                        © {new Date().getFullYear()} Lytefood. Tous droits réservés.
+                        © {new Date().getFullYear()} AfriqFood. Tous droits réservés.
                     </Typography>
                 </Container>
             </Box>

@@ -68,13 +68,13 @@ const AdminLayout = () => {
               component="div"
               sx={{
                 fontWeight: "bold",
-                color: "#FFD700", // Couleur or pour Lytefood Admin
+                color: "#FFD700", // Couleur or pour AfriqFood Admin
                 letterSpacing: 1.5,
                 textShadow: '1px 1px 2px rgba(0,0,0,0.3)',
                 mr: { xs: 2, sm: 4 }, // Marge à droite du titre (responsif)
               }}
             >
-              Lytefood Admin
+              AfriqFood Admin
             </Typography>
           </Link>
 
@@ -171,10 +171,10 @@ const AdminLayout = () => {
         }}
       >
         <Typography variant="body2">
-          © {new Date().getFullYear()} Lytefood Admin. Tous droits réservés.
+          © {new Date().getFullYear()} AfriqFood Admin. Tous droits réservés.
         </Typography>
         <Typography variant="caption" sx={{ color: 'rgba(255, 255, 255, 0.7)' }}>
-          Version 1.0.0 | Développé avec 🧡 au Bénin.
+          Version 1.0.0 | Développé au Bénin.
         </Typography>
       </Box>
     </Box>

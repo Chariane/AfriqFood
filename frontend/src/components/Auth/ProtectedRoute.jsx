@@ -4,10 +4,10 @@ import { UserContext } from "../../contexts/UserContext"; // Importer le UserCon
 import { CircularProgress, Box, Typography } from "@mui/material"; // Pour un indicateur de chargement
 
 const ProtectedRoute = ({ children }) => {
-  const { user, loadingUser } = useContext(UserContext);
+  const { user, loading } = useContext(UserContext);
 
   // Si l'état de l'utilisateur est encore en cours de chargement, afficher un loader
-  if (loadingUser) {
+  if (loading) {
     return (
       <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', flexDirection: 'column' }}>
         <CircularProgress size={60} sx={{ color: '#E65100' }} />

@@ -26,7 +26,9 @@ import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { UserContext } from '../contexts/UserContext.jsx';
 
 // Utilise l'URL du microservice catégorie depuis le .env
-const CATEGORIE_API_URL = process.env.REACT_APP_CATEGORIE_API_URL;
+import { apiUrl } from "../config/api";
+
+const CATEGORIE_API_URL = apiUrl(process.env.REACT_APP_CATEGORIE_API_URL);
 
 const Alert = React.forwardRef(function Alert(props, ref) {
   return <MuiAlert elevation={6} ref={ref} variant="filled" {...props} />;

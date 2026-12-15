@@ -1,3 +1,4 @@
+import { apiUrl, staticUrl } from "../config/api";
 // src/pages/HomePage.jsx
 import React, { useEffect, useState, useRef } from "react";
 import {
@@ -17,8 +18,8 @@ import axios from "axios";
 import { styled, keyframes } from '@mui/system';
 
 // Utilisation des URLs des microservices depuis le .env
-const MENU_API_URL = process.env.REACT_APP_MENU_API_URL;
-const STATIC_URL = process.env.REACT_APP_STATIC_URL;
+const MENU_API_URL = apiUrl(process.env.REACT_APP_MENU_API_URL);
+const STATIC_URL = staticUrl(process.env.REACT_APP_STATIC_URL);
 
 const backgroundUrl = "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80";
 
@@ -31,7 +32,9 @@ const scrollHorizontalText = keyframes`
   100% { transform: translateX(-100%); }
 `;
 
-const AnimatedDescription = styled(Typography)(({ $isScrolling, $textWidth }) => ({
+const AnimatedDescription = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== '$isScrolling' && prop !== '$textWidth',
+})(({ $isScrolling, $textWidth }) => ({
   fontSize: '0.95rem',
   lineHeight: 1.6,
   height: '1.6em',
@@ -160,7 +163,7 @@ const HomePage = () => {
           sx={{ position: "relative", zIndex: 2, textAlign: "center", p: 2 }}
         >
           <Typography variant="h3" component="h1" sx={{ fontWeight: "bold", mb: 2, fontSize: { xs: '2.5rem', md: '3.5rem' } }}>
-            Lytefood Bénin : Votre Faim, Notre Mission !
+            AfriqFood Bénin : Votre Faim, Notre Mission !
           </Typography>
           <Typography variant="h5" component="p" sx={{ mb: 4, fontSize: { xs: '1rem', md: '1.5rem' } }}>
             Découvrez une explosion de saveurs. Livraison rapide, fraîcheur garantie.

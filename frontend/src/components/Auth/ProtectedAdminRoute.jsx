@@ -5,10 +5,10 @@ import { CircularProgress, Box, Typography } from "@mui/material"; // Pour un in
 
 const ProtectedAdminRoute = ({ children }) => {
   // Utiliser le contexte pour accéder aux informations de l'utilisateur et à l'état de chargement
-  const { user, loadingUser, isAdmin } = useContext(UserContext); 
+  const { user, loading, isAdmin } = useContext(UserContext); 
 
   // Si l'état de l'utilisateur est encore en cours de chargement, afficher un loader
-  if (loadingUser) {
+  if (loading) {
     return (
       <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', flexDirection: 'column' }}>
         <CircularProgress size={60} sx={{ color: '#E65100' }} />
