@@ -32,4 +32,6 @@ services:
       - key: FEDAPAY_API_BASE_URL
         sync: false
       - key: FRONTEND_ORIGINS
-        value: http://localhost:3000
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
