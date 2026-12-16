@@ -49,6 +49,7 @@ const CartPage = () => {
   // Fonction utilitaire pour sauvegarder le panier dans le localStorage
   const saveCartToLocalStorage = (updatedCart) => {
     localStorage.setItem("cart", JSON.stringify(updatedCart));
+    window.dispatchEvent(new Event("cart-updated"));
   };
 
   // Gérer l'augmentation de la quantité d'un article

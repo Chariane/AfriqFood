@@ -20,6 +20,7 @@ import EmailIcon from '@mui/icons-material/Email';
 import DashboardIcon from '@mui/icons-material/Dashboard'; // Importé pour les tableaux de bord
 import LocalShippingIcon from '@mui/icons-material/LocalShipping'; // Nouvelle icône pour "Suivre ma commande"
 import PaymentIcon from '@mui/icons-material/Payment'; // Nouvelle icône pour "Mes paiements"
+import Badge from '@mui/material/Badge';
 
 // --- Import des composants Material-UI ---
 import {
@@ -48,6 +49,32 @@ const ClientLayout = () => {
     const [anchorEl, setAnchorEl] = useState(null);
     const isMenuOpen = Boolean(anchorEl);
     const [searchQuery, setSearchQuery] = useState("");
+    const [cartCount, setCartCount] = useState(() => {
+        try {
+            const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+            return cart.reduce((total, item) => total + (Number(item.quantity) || 0), 0);
+        } catch {
+            return 0;
+        }
+    });
+
+    useEffect(() => {
+        const refreshCartCount = () => {
+            try {
+                const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+                setCartCount(cart.reduce((total, item) => total + (Number(item.quantity) || 0), 0));
+            } catch {
+                setCartCount(0);
+            }
+        };
+        window.addEventListener("cart-updated", refreshCartCount);
+        window.addEventListener("storage", refreshCartCount);
+        refreshCartCount();
+        return () => {
+            window.removeEventListener("cart-updated", refreshCartCount);
+            window.removeEventListener("storage", refreshCartCount);
+        };
+    }, []);
 
     // États pour les paramètres du pied de page
     const [footerSettings, setFooterSettings] = useState(null);
@@ -184,7 +211,9 @@ const ClientLayout = () => {
                         </IconButton>
 
                         <IconButton component={Link} to="/cart" color="inherit" title="Voir le panier">
-                            <ShoppingCartIcon />
+                            <Badge badgeContent={cartCount} color="error" max={99}>
+                                <ShoppingCartIcon />
+                            </Badge>
                         </IconButton>
 
                         {/* Menu utilisateur (bouton pour ouvrir) */}

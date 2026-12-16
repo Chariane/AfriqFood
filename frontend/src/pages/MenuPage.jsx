@@ -326,6 +326,7 @@ const MenuPage = () => {
         cart.push({ ...menu, quantity: 1 });
       }
       localStorage.setItem("cart", JSON.stringify(cart));
+      window.dispatchEvent(new Event("cart-updated"));
 
       setSnackbarMessage(`${menu.name} a été ajouté à votre panier !`);
       setSnackbarSeverity("success");

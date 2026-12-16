@@ -125,6 +125,7 @@ const CheckoutPage = () => {
                 });
                 if (response.data?.success) {
                     localStorage.removeItem("cart");
+                    window.dispatchEvent(new Event("cart-updated"));
                     setPaymentSuccess(true);
                 } else {
                     showSnackbar("Le paiement n’est pas encore confirmé. Vous pouvez vérifier son statut dans l’historique.", "warning");

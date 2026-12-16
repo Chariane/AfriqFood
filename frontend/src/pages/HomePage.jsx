@@ -103,6 +103,7 @@ const HomePage = () => {
       }
 
       localStorage.setItem("cart", JSON.stringify(updatedCart));
+      window.dispatchEvent(new Event("cart-updated"));
 
       setSnackbarMessage(`${menu.name} ajouté au panier !`);
       setSnackbarSeverity("success");
