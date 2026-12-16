@@ -118,9 +118,6 @@ const RegisterPage = () => {
         alignItems: 'center',
         justifyContent: 'center',
         minHeight: 'calc(100vh - 64px - 60px)',
-        backgroundColor: '#FDF5E6',
-        borderRadius: 3,
-        boxShadow: '0px 10px 30px rgba(0, 0, 0, 0.1)',
         p: { xs: 2, sm: 3, md: 4 },
       }}
     >
