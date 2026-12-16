@@ -105,9 +105,9 @@ function App() {
           </ProtectedLivreurRoute>
         }
       >
-        {/* La route pour le tableau de bord du livreur sera rendue dans l'<Outlet /> de LivreurLayout */}
-        <Route path="/livreur" element={<LivreurDashboard />} />
-        {/* Si vous avez d'autres sous-pages spécifiques au livreur, elles iraient ici */}
+        {/* Les liens du layout livreur pointent vers /livreur/dashboard, avec l'onglet dans l'URL. */}
+        <Route path="/livreur" element={<Navigate to="/livreur/dashboard" replace />} />
+        <Route path="/livreur/dashboard" element={<LivreurDashboard />} />
       </Route>
 
       {/* Route de redirection par défaut pour les chemins inconnus */}

@@ -43,7 +43,9 @@ const LivreurDashboard = () => {
 
     const getActiveTabFromUrl = () => {
         const params = new URLSearchParams(location.search);
-        return params.get('tab') || 'current';
+        const tab = params.get('tab');
+        // Le layout utilise encore "active" dans l'URL pour l'onglet des commandes courantes.
+        return !tab || tab === 'active' ? 'current' : tab;
     };
     const [activeTab, setActiveTab] = useState(getActiveTabFromUrl());
 
@@ -53,7 +55,7 @@ const LivreurDashboard = () => {
 
     const handleTabChange = (tabName) => {
         setActiveTab(tabName);
-        navigate(`/livreur/dashboard?tab=${tabName}`);
+        navigate(`/livreur/dashboard?tab=${tabName === 'current' ? 'active' : tabName}`);
     };
 
     // Axios instance avec token
